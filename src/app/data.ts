@@ -39,8 +39,8 @@ export const items: Item[] = [
     note: "Heavyweight organic. The link says pre-order, shipping March 15.", links: [["7th Earth", se + "y33-designer-pleated-organic-sweatpants-520gsm-baggy-oversized-black-pre-order-ships-march-15th"]] },
   { id: "7e-denim", name: "D01 Basalt Barrel Denim", brand: "7th Earth Studios", cat: "Bottoms", status: "want", price: 88, img: "7e-denim",
     note: "15 oz organic denim. Waist 28 to 38.", links: [["7th Earth", se + "d01-basalt-15-oz-organic-barrel-cut-denim"]] },
-  { id: "stardust", name: "Stardust Zip Hoodie", brand: "DAVRIL", cat: "Tops", status: "want", price: null, priceLabel: "Not listed",
-    note: "DAVRIL took it down. Grab it if it comes back.", links: [["DAVRIL", "https://us.davril.com/"]] },
+  { id: "stardust", name: "Stardust Zip Hoodie, grey (size S)", brand: "DAVRIL on Depop", cat: "Tops", status: "want", price: 68.59, img: "stardust",
+    note: "Resale, like new, one only, plus $6.49 shipping. This one is a size S, so check with me before buying.", links: [["Depop listing", "https://www.depop.com/products/jak2_bay-davril-supply-grey-stardust-zip-1fee/"]] },
   { id: "vintage-nike", name: "Vintage Baggy Nylon Track Pants", brand: "Nike", cat: "Bottoms", status: "want", price: 40, priceLabel: "About $30 to $50",
     note: "Black with white piping, used.", links: [["Depop", "https://www.depop.com/search/?q=vintage+nike+baggy+black+track+pants"], ["Grailed", "https://www.grailed.com/shop?query=vintage%20nike%20track%20pants"]] },
 
