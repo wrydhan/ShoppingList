@@ -7,7 +7,7 @@ const usd = (n: number) => `$${n.toFixed(n % 1 ? 2 : 0)}`;
 const money = (i: Item) => i.priceLabel ?? (i.price == null ? "Check price" : `$${i.price.toFixed(i.price % 1 ? 2 : 0)}`);
 const cats = ["All", "Sets", "Tops", "Bottoms", "Belts"] as const;
 const budgets = [["Any budget", Infinity], ["Under $50", 50], ["Under $100", 100], ["Under $150", 150]] as const;
-const sections = [["maybe", "Maybe"], ["wants", "Wants"], ["parts", "MR2 parts"], ["fits", "Fits"], ["games", "Games"], ["stores", "Stores"], ["got", "Got it"]];
+const sections = [["wants", "Wants"], ["parts", "MR2 parts"], ["fits", "Fits"], ["games", "Games"], ["stores", "Stores"], ["got", "Got it"]];
 
 function Photo({ item }: { item: Item }) {
   return item.img
@@ -135,11 +135,9 @@ export default function Home() {
             <div className="brackets" aria-hidden>[<br />[ABOUT]<br />&nbsp;&nbsp;&nbsp;]]]</div>
             <h1>Stuff I actually want. Boxy or cropped tops, baggy or wide pants, washed denim, a wide belt. No skinny jeans.</h1>
             <p>Shopping for me? Tap <em>+ gift this</em> to save your picks. Ask me for my size before you order.</p>
-            <a className="tick" href="#maybe">SEE THE LIST</a>
+            <a className="tick" href="#wants">SEE THE LIST</a>
           </div>
         </section>
-
-        <section><Head id="maybe" title="MAYBE" sub="Still thinking about these." /><div className="grid">{items.filter((i) => i.status === "maybe").map(card)}</div></section>
 
         <section>
           <Head id="wants" title="WANTS" sub={`Prices and stock as of ${CHECKED}. Check the store before buying.`} />
