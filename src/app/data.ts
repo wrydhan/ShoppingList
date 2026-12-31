@@ -1,6 +1,6 @@
 // Edit this file to change the list. Photos live in public/items.
 export type Item = {
-  id: string; name: string; brand: string; cat: "Bottoms" | "Tops" | "Sets" | "Belts";
+  id: string; name: string; brand: string; cat: "Bottoms" | "Tops" | "Sets" | "Belts" | "Parts";
   status: "want" | "maybe" | "got"; price: number | null; priceLabel?: string; img?: string;
   note: string; links: [string, string][]; top?: boolean;
 };
@@ -32,10 +32,6 @@ export const items: Item[] = [
     note: "Any one of the Mechanik belts is great. No need for more than one.", links: [["DAVRIL", dv + "mechanik-belt-01"]] },
   { id: "belt-03", name: "Mechanik Belt 03, brown", brand: "DAVRIL", cat: "Belts", status: "want", price: 142, img: "belt-03",
     note: "Any one of the Mechanik belts is great. No need for more than one.", links: [["DAVRIL", dv + "mechanik-belt-03"]] },
-  { id: "belt-04", name: "Mechanik Belt 04, leopard", brand: "DAVRIL", cat: "Belts", status: "want", price: 142, img: "belt-04",
-    note: "Any one of the Mechanik belts is great. No need for more than one.", links: [["DAVRIL", dv + "mechanik-belt-04"]] },
-  { id: "belt-05", name: "Mechanik Belt 05, oxblood", brand: "DAVRIL", cat: "Belts", status: "want", price: 142, img: "belt-05",
-    note: "Any one of the Mechanik belts is great. No need for more than one.", links: [["DAVRIL", dv + "mechanik-belt-05"]] },
 
   { id: "7e-zip", name: "520gsm Cropped Boxy Zip, Black", brand: "7th Earth Studios", cat: "Tops", status: "maybe", price: 89, img: "7e-zip",
     note: "Heavy cotton. S to 2XL were in stock.", links: [["7th Earth", se + "heavy-520-gsm-boxy-cropped-zip-black"]] },
@@ -101,4 +97,31 @@ export const stores: [string, string, string][] = [
   ["No Faith Studios", "https://nofaithstudios.com/collections/jackets?page=3", "Jackets"],
   ["Troubled Waters", "https://troubled-waters.org/collections/all?page=3", ""],
   ["7th Earth Studios", "https://7thearthstudios.com/collections/all", "Organic heavyweight blanks"],
+];
+
+// Cheaper Shaka Wear stand-ins, keyed by item id.
+const sk = (id: string, img: string, name: string, price: number, slug: string): Piece => ({ id, img, brand: "Shaka Wear", name, price, url: sw + slug });
+const shoelace = sk("swap-shoelace", "sw-shoelace", "Shoelace Belt", 10.9, "shoelace-belt");
+
+export const swaps: Record<string, Piece[]> = {
+  tracksuit: [
+    sk("swap-track-jacket", "sw-track-jacket", "Nylon Track Jacket, black/white", 31.9, "nylon-track-suit-jacket"),
+    sk("swap-track-pants", "sw-track-pants", "Nylon Track Pants, black/white", 24.9, "nylon-track-suit-pants")],
+  cernucci: [sk("swap-crewneck", "sw-crewneck", "Heavy Garment Dye Crewneck", 54.9, "13-5oz-max-heavy-fleece-garment-dye-crewneck")],
+  "corteiz-zip": [sk("zip-white", "zip-white", "Cropped Zip Hoodie, Heather White", 59.9, "cropped-zip-hoodie")],
+  "corteiz-pant": [sk("swap-pleated", "sw-pleated", "Pleated Sweatpants, Heather White", 48.9, "pleated-sweat-pants")],
+  "belt-01": [shoelace],
+  "belt-03": [shoelace],
+  "7e-zip": [sk("swap-zip-black", "sw-zip-black", "Cropped Zip Hoodie, black", 59.9, "cropped-zip-hoodie")],
+  "7e-sweats": [sk("swap-sweats-black", "sw-sweats-black", "Heavy Garment Dye Sweatpants, black", 48.9, "13-5oz-max-heavy-fleece-garment-dye-sweatpants")],
+  "7e-denim": [sk("swap-denim-black", "sw-denim-black", "Balloon Denim, washed black", 59.9, "balloon-denim")],
+  stardust: [sk("swap-zip-navy", "sw-zip-navy", "Heavy Double Zip Hoodie, navy", 59.9, "12-0oz-max-heavy-fleece-garment-dye-double-zip-hoodie")],
+  "vintage-nike": [sk("swap-track-pants", "sw-track-pants", "Nylon Track Pants, black/white", 24.9, "nylon-track-suit-pants")],
+};
+
+export const carParts: Item[] = [
+  { id: "oil-cooler", name: "16 Row Oil Cooler Kit with Thermostatic Sandwich Plate", brand: "eBay", cat: "Parts", status: "want", price: 122.19,
+    note: "For the MR2. New, free shipping. Universal kit (3/4-16 and M20 adapters), so check fitment before ordering.", links: [["eBay listing", "https://www.ebay.com/itm/188071893929"]] },
+  { id: "short-shifter", name: "Short Shifter, 00-05 MR2 Spyder manual", brand: "eBay", cat: "Parts", status: "want", price: 69,
+    note: "For the MR2. New, free shipping. Only 2 were left.", links: [["eBay listing", "https://www.ebay.com/itm/224545447413"]] },
 ];

@@ -148,3 +148,14 @@ section { padding-top: 40px; }
 .grid.games { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .games .shot { aspect-ratio: 460 / 215; }
 @media (max-width: 640px) { .grid.games { grid-template-columns: 1fr; } }
+
+/* swap and fit rows */
+.card ul { width: 100%; display: grid; gap: 8px; }
+.card li { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid #ffffff1c; padding-top: 8px; }
+.card li a { display: flex; gap: 10px; align-items: center; font-size: 12px; line-height: 1.4; min-width: 0; }
+.card li img { width: 48px; height: 60px; object-fit: cover; background: #e9e9e9; flex: none; }
+.card li small { display: block; }
+.card li button { flex: none; width: 30px; height: 30px; border: 1px solid #ffffff30; cursor: pointer; }
+.card li button[aria-pressed="true"] { background: #f8933a; color: #140a02; }
+.swap { width: 100%; margin-top: 6px; }
+@media (max-width: 640px) { .grid:not(.fits) .swap li img { display: none; } }

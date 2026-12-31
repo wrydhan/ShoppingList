@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { games } from "./games";
-import { CHECKED, fits, items, stores, type Item } from "./data";
+import { CHECKED, carParts, fits, items, stores, swaps, type Item, type Piece } from "./data";
 
 const usd = (n: number) => `$${n.toFixed(n % 1 ? 2 : 0)}`;
 const money = (i: Item) => i.priceLabel ?? (i.price == null ? "Check price" : `$${i.price.toFixed(i.price % 1 ? 2 : 0)}`);
 const cats = ["All", "Sets", "Tops", "Bottoms", "Belts"] as const;
 const budgets = [["Any budget", Infinity], ["Under $50", 50], ["Under $100", 100], ["Under $150", 150]] as const;
-const sections = [["wants", "Wants"], ["maybe", "Maybe"], ["fits", "Fits"], ["games", "Games"], ["stores", "Stores"], ["got", "Got it"]];
+const sections = [["maybe", "Maybe"], ["wants", "Wants"], ["parts", "MR2 parts"], ["fits", "Fits"], ["games", "Games"], ["stores", "Stores"], ["got", "Got it"]];
 
 function Photo({ item }: { item: Item }) {
   return item.img
@@ -74,10 +74,23 @@ export default function Home() {
   const steam = (appid: string) => `https://store.steampowered.com/app/${appid}/`;
   const all = [
     ...games.map((g) => ({ id: g.id, brand: "Steam", name: g.name, cost: g.priceLabel, url: steam(g.appid) })),
+    ...carParts.map((i) => ({ id: i.id, brand: i.brand, name: i.name, cost: money(i), url: i.links[0][1] })),
+    ...Object.values(swaps).flat().map((x) => ({ id: x.id, brand: x.brand, name: x.name, cost: usd(x.price), url: x.url })),
     ...items.map((i) => ({ id: i.id, brand: i.brand, name: i.name, cost: money(i), url: i.links[0][1] })),
     ...fits.flatMap((f) => f.pieces.map((x) => ({ id: x.id, brand: x.brand, name: x.name, cost: usd(x.price), url: x.url }))),
   ];
   const picked = picks.flatMap((id) => all.find((x) => x.id === id) ?? []);
+
+  const row = (x: Piece) => (
+    <li key={x.id}>
+      <a href={x.url} target="_blank" rel="noreferrer">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/items/${x.img}.webp`} alt="" loading="lazy" />
+        <span>{x.name}<small>{x.brand} · {usd(x.price)} ↗</small></span>
+      </a>
+      <button aria-label={`Gift ${x.name}`} aria-pressed={picks.includes(x.id)} onClick={() => togglePick(x.id)}>{picks.includes(x.id) ? "✓" : "+"}</button>
+    </li>
+  );
 
   const card = (i: Item) => (
     <article key={i.id} className={`card ${i.status}`}>
@@ -86,6 +99,7 @@ export default function Home() {
         <div className="row"><span>{money(i)}</span>
           {i.status !== "got" && <button aria-pressed={picks.includes(i.id)} onClick={() => togglePick(i.id)}>{picks.includes(i.id) ? "✓ picked" : "+ gift this"}</button>}
         </div>
+        {swaps[i.id] && <div className="swap"><small>Shaka Wear swap</small><ul>{swaps[i.id].map(row)}</ul></div>}
       </div>
     </article>
   );
@@ -121,9 +135,11 @@ export default function Home() {
             <div className="brackets" aria-hidden>[<br />[ABOUT]<br />&nbsp;&nbsp;&nbsp;]]]</div>
             <h1>Stuff I actually want. Boxy or cropped tops, baggy or wide pants, washed denim, a wide belt. No skinny jeans.</h1>
             <p>Shopping for me? Tap <em>+ gift this</em> to save your picks. Ask me for my size before you order.</p>
-            <a className="tick" href="#wants">SEE THE LIST</a>
+            <a className="tick" href="#maybe">SEE THE LIST</a>
           </div>
         </section>
+
+        <section><Head id="maybe" title="MAYBE" sub="Still thinking about these." /><div className="grid">{items.filter((i) => i.status === "maybe").map(card)}</div></section>
 
         <section>
           <Head id="wants" title="WANTS" sub={`Prices and stock as of ${CHECKED}. Check the store before buying.`} />
@@ -136,7 +152,8 @@ export default function Home() {
           {!wants.length && <p>Nothing matches. Try a different filter.</p>}
         </section>
 
-        <section><Head id="maybe" title="MAYBE" sub="Still thinking about these." /><div className="grid">{items.filter((i) => i.status === "maybe").map(card)}</div></section>
+
+        <section><Head id="parts" title="MR2 PARTS" sub="For the car." /><div className="grid">{carParts.map(card)}</div></section>
 
         <section>
           <Head id="fits" title="FITS" sub="The looks, built from stores I like. Mostly Shaka Wear. Shoes not included." />
@@ -145,16 +162,7 @@ export default function Home() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <div className="shot"><img src={`/items/${f.img}.webp`} alt={f.name} loading="lazy" />{f.art && <b>AI MOCKUP</b>}</div>
               <div className="meta"><h3>{f.name}</h3><small>Whole fit: {usd(f.pieces.reduce((t, x) => t + Math.round(x.price * 100), 0) / 100)}</small>
-                <ul>{f.pieces.map((x) => (
-                  <li key={x.id}>
-                    <a href={x.url} target="_blank" rel="noreferrer">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={`/items/${x.img}.webp`} alt="" loading="lazy" />
-                      <span>{x.name}<small>{x.brand} · {usd(x.price)} ↗</small></span>
-                    </a>
-                    <button aria-label={`Gift ${x.name}`} aria-pressed={picks.includes(x.id)} onClick={() => togglePick(x.id)}>{picks.includes(x.id) ? "✓" : "+"}</button>
-                  </li>))}
-                </ul>
+                <ul>{f.pieces.map(row)}</ul>
               </div>
             </article>))}
           </div>
